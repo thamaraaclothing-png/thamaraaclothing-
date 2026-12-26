@@ -30,7 +30,6 @@ const MEGA_CATEGORIES = [
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
-  { label: 'Shop', to: '/shop' },
   { label: 'Contact', to: '/contact' },
 ];
 
@@ -50,9 +49,6 @@ export default function Navbar() {
   const [megaOpen, setMegaOpen] = useState(false);
   const location = useLocation();
 
-  const isHome = location.pathname === '/';
-  const overlayMode = isHome;
-
   useEffect(() => {
     setMobileMenuOpen(false);
     setMegaOpen(false);
@@ -60,40 +56,40 @@ export default function Navbar() {
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape') setMegaOpen(false);
+      if (e.key === 'Escape') {
+        setMegaOpen(false);
+        setMobileMenuOpen(false);
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileMenuOpen]);
+
   return (
-    <header
-      className={`w-full z-50 ${
-        isHome ? 'absolute top-0 inset-x-0' : 'relative'
-      }`}
-    >
-      {/* Centered Stacked Luxury Navigation */}
-      <nav
-        className={`w-full transition-all duration-400 ${
-          overlayMode
-            ? 'bg-transparent'
-            : 'bg-[#FAF7F2]/96 backdrop-blur-md border-b border-[#E2D8C8] shadow-[0_8px_30px_rgba(42,23,25,0.07)]'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-          {/* Top Row: Left Search | Center Brand Logo | Right Icons */}
-          <div className="grid grid-cols-3 items-center pt-3.5 pb-2.5 sm:pt-4 sm:pb-3">
-            {/* Left: Mobile menu + Search */}
-            <div className="flex items-center gap-1 sm:gap-2 justify-self-start">
+    <header className="w-full z-50 relative">
+      {/* Compact Single-Row Luxury Navigation */}
+      <nav className="w-full bg-[#922328] border-b border-[#FAF7F2]/80 shadow-[0_6px_22px_rgba(43,9,16,0.16)] transition-all duration-300">
+        <div
+          className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-10"
+          onMouseLeave={() => setMegaOpen(false)}
+        >
+          {/* Mobile Bar (< lg): Menu + Search | Center Logo | Spacer */}
+          <div className="grid grid-cols-3 items-center h-[58px] lg:hidden">
+            <div className="flex items-center gap-1 justify-self-start">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open menu"
-                className={`lg:hidden p-2 -ml-2 transition-colors cursor-pointer ${
-                  overlayMode
-                    ? 'text-[#FAF7F2] hover:text-[#DFC388]'
-                    : 'text-[#2A1719] hover:text-[#5E1624]'
-                }`}
+                className="p-2 -ml-2 text-[#FAF7F2] hover:text-[#DFC388] transition-colors cursor-pointer"
               >
                 <Menu className="w-5 h-5" />
               </button>
@@ -101,52 +97,48 @@ export default function Navbar() {
                 type="button"
                 onClick={() => setSearchOpen(true)}
                 aria-label="Search sarees"
-                className={`p-2 flex items-center gap-2 transition-colors cursor-pointer ${
-                  overlayMode
-                    ? 'text-[#FAF7F2] hover:text-[#DFC388]'
-                    : 'text-[#2A1719] hover:text-[#5E1624]'
-                }`}
+                className="p-2 text-[#FAF7F2] hover:text-[#DFC388] transition-colors cursor-pointer"
               >
-                <Search className="w-[19px] h-[19px]" strokeWidth={1.6} />
-                <span className="hidden md:inline text-[11px] uppercase tracking-[0.22em] font-medium">
-                  Search
-                </span>
+                <Search className="w-[18px] h-[18px]" strokeWidth={1.6} />
               </button>
             </div>
 
-            {/* Center: Brand Logo */}
             <div className="justify-self-center">
               <Link
                 to="/"
                 aria-label="THAMARAA Home"
-                className="group flex items-center justify-center transition-transform duration-300 hover:scale-[1.02]"
+                className="flex items-center justify-center"
               >
                 <img
                   src="/images/thamaraa-logo.png"
                   alt="THAMARAA Clothing GV LLP"
-                  className={`w-auto object-contain transition-all duration-300 ${
-                    overlayMode
-                      ? 'h-14 sm:h-16 brightness-0 invert drop-shadow-[0_2px_12px_rgba(43,9,16,0.55)]'
-                      : 'h-11 sm:h-13'
-                  }`}
+                  className="h-10 w-auto object-contain brightness-0 invert"
                 />
               </Link>
             </div>
 
-            {/* Right spacer to keep centered logo balanced */}
             <div aria-hidden="true" />
           </div>
 
-          {/* Second Row: Centered Desktop Nav Links (HOME · SHOP · CONTACT · MEGA ⌄) */}
-          <div
-            className="relative hidden lg:block"
-            onMouseLeave={() => setMegaOpen(false)}
-          >
-            <ul
-              className={`flex items-center justify-center gap-10 pb-3.5 pt-1 transition-all duration-300 ${
-                overlayMode ? 'border-t border-transparent' : 'border-t border-[#EAE1D3]/80 pt-2.5'
-              }`}
-            >
+          {/* Desktop Bar (lg+): Compact Single Row */}
+          <div className="hidden lg:grid grid-cols-[1fr_auto_1fr] items-center h-[68px]">
+            {/* Left: Brand Logo */}
+            <div className="justify-self-start">
+              <Link
+                to="/"
+                aria-label="THAMARAA Home"
+                className="flex items-center transition-transform duration-300 hover:scale-[1.02]"
+              >
+                <img
+                  src="/images/thamaraa-logo.png"
+                  alt="THAMARAA Clothing GV LLP"
+                  className="h-11 w-auto object-contain brightness-0 invert drop-shadow-[0_2px_8px_rgba(43,9,16,0.28)]"
+                />
+              </Link>
+            </div>
+
+            {/* Center: Nav Links (HOME · SHOP · CONTACT · MEGA ⌄) */}
+            <ul className="flex items-center justify-center gap-9">
               {NAV_LINKS.map((item) => (
                 <li key={item.to}>
                   <NavLink
@@ -154,14 +146,10 @@ export default function Navbar() {
                     end={item.to === '/'}
                     onMouseEnter={() => setMegaOpen(false)}
                     className={({ isActive }) =>
-                      `relative py-1 text-[11.5px] uppercase tracking-[0.24em] font-medium transition-colors duration-200 ${
-                        overlayMode
-                          ? isActive
-                            ? 'text-[#DFC388]'
-                            : 'text-[#FAF7F2]/92 hover:text-[#DFC388]'
-                          : isActive
-                          ? 'text-[#5E1624]'
-                          : 'text-[#3B2628] hover:text-[#5E1624]'
+                      `relative py-1 text-[11.5px] uppercase tracking-[0.22em] font-medium transition-colors duration-200 ${
+                        isActive
+                          ? 'text-[#DFC388]'
+                          : 'text-[#FAF7F2]/95 hover:text-[#DFC388]'
                       }`
                     }
                   >
@@ -169,7 +157,7 @@ export default function Navbar() {
                       <>
                         {item.label}
                         <span
-                          className={`absolute left-0 -bottom-0.5 h-[1.5px] bg-[#C5A059] transition-all duration-300 ${
+                          className={`absolute left-0 -bottom-0.5 h-[1.5px] bg-[#DFC388] transition-all duration-300 ${
                             isActive ? 'w-full' : 'w-0'
                           }`}
                         />
@@ -185,14 +173,10 @@ export default function Navbar() {
                   type="button"
                   onClick={() => setMegaOpen((prev) => !prev)}
                   aria-expanded={megaOpen}
-                  className={`relative py-1 text-[11.5px] uppercase tracking-[0.24em] font-medium flex items-center gap-1.5 transition-colors duration-200 cursor-pointer ${
-                    overlayMode
-                      ? megaOpen
-                        ? 'text-[#DFC388]'
-                        : 'text-[#FAF7F2]/92 hover:text-[#DFC388]'
-                      : megaOpen
-                      ? 'text-[#5E1624]'
-                      : 'text-[#3B2628] hover:text-[#5E1624]'
+                  className={`relative py-1 text-[11.5px] uppercase tracking-[0.22em] font-medium flex items-center gap-1.5 transition-colors duration-200 cursor-pointer ${
+                    megaOpen
+                      ? 'text-[#DFC388]'
+                      : 'text-[#FAF7F2]/95 hover:text-[#DFC388]'
                   }`}
                 >
                   <span>Mega</span>
@@ -202,7 +186,7 @@ export default function Navbar() {
                     }`}
                   />
                   <span
-                    className={`absolute left-0 -bottom-0.5 h-[1.5px] bg-[#C5A059] transition-all duration-300 ${
+                    className={`absolute left-0 -bottom-0.5 h-[1.5px] bg-[#DFC388] transition-all duration-300 ${
                       megaOpen ? 'w-full' : 'w-0'
                     }`}
                   />
@@ -210,50 +194,65 @@ export default function Navbar() {
               </li>
             </ul>
 
-            {/* Mega Menu Dropdown Panel */}
-            <AnimatePresence>
-              {megaOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 8 }}
-                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute left-1/2 -translate-x-1/2 top-full w-full max-w-6xl bg-[#FAF7F2] border border-[#C5A059]/45 shadow-[0_24px_60px_rgba(43,9,16,0.22)] px-8 py-7 z-50"
-                >
-                  <div className="flex items-center gap-8">
-                    {/* Left: All Categories & Pill CTA */}
-                    <div className="shrink-0 flex flex-col items-start gap-4 pr-2">
-                      <p className="text-lg font-semibold text-[#1F242B] tracking-tight">
-                        All Categories
-                      </p>
-                      <Link
-                        to="/shop"
-                        onClick={() => setMegaOpen(false)}
-                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#8B1D24] hover:bg-[#5E1624] text-[#FAF7F2] text-xs font-semibold tracking-wide transition-colors shadow-sm"
-                      >
-                        <span>All Products</span>
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-
-                    {/* Right: 6 x 2 Burgundy Category Tiles */}
-                    <div className="flex-1 grid grid-cols-6 gap-3">
-                      {MEGA_CATEGORIES.map((tile) => (
-                        <Link
-                          key={tile.label}
-                          to={tile.to}
-                          onClick={() => setMegaOpen(false)}
-                          className="h-12 px-3 rounded-[4px] bg-[#8B1D24] hover:bg-[#5E1624] text-[#FAF7F2] text-[11px] font-bold tracking-[0.08em] uppercase flex items-center justify-center text-center transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md whitespace-nowrap"
-                        >
-                          {tile.label}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {/* Right: Search */}
+            <div className="justify-self-end">
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                aria-label="Search sarees"
+                className="p-2 flex items-center gap-2 text-[#FAF7F2] hover:text-[#DFC388] transition-colors cursor-pointer"
+              >
+                <Search className="w-[18px] h-[18px]" strokeWidth={1.6} />
+                <span className="text-[11px] uppercase tracking-[0.2em] font-medium">
+                  Search
+                </span>
+              </button>
+            </div>
           </div>
+
+          {/* Mega Menu Dropdown Panel */}
+          <AnimatePresence>
+            {megaOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 8 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="hidden lg:block absolute left-1/2 -translate-x-1/2 top-full w-full max-w-6xl bg-[#FAF7F2] border border-[#C5A059]/45 shadow-[0_24px_60px_rgba(43,9,16,0.22)] px-8 py-7 z-50"
+              >
+                <div className="flex items-center gap-8">
+                  {/* Left: All Categories & Pill CTA */}
+                  <div className="shrink-0 flex flex-col items-start gap-4 pr-2">
+                    <p className="text-lg font-semibold text-[#1F242B] tracking-tight">
+                      All Categories
+                    </p>
+                    <Link
+                      to="/shop"
+                      onClick={() => setMegaOpen(false)}
+                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#8B1D24] hover:bg-[#5E1624] text-[#FAF7F2] text-xs font-semibold tracking-wide transition-colors shadow-sm"
+                    >
+                      <span>All Products</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+
+                  {/* Right: 6 x 2 Burgundy Category Tiles */}
+                  <div className="flex-1 grid grid-cols-6 gap-3">
+                    {MEGA_CATEGORIES.map((tile) => (
+                      <Link
+                        key={tile.label}
+                        to={tile.to}
+                        onClick={() => setMegaOpen(false)}
+                        className="h-12 px-3 rounded-[4px] bg-[#8B1D24] hover:bg-[#5E1624] text-[#FAF7F2] text-[11px] font-bold tracking-[0.08em] uppercase flex items-center justify-center text-center transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md whitespace-nowrap"
+                      >
+                        {tile.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </nav>
 
@@ -269,25 +268,28 @@ export default function Navbar() {
               className="fixed inset-0 bg-[#2B0910]/55 backdrop-blur-[2px] z-[60] lg:hidden"
             />
             <motion.aside
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile navigation menu"
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', damping: 32, stiffness: 280 }}
               className="fixed top-0 left-0 bottom-0 w-[86vw] max-w-sm bg-[#FAF7F2] z-[70] flex flex-col shadow-2xl lg:hidden"
             >
-              <div className="flex items-center justify-between px-6 py-4 border-b border-[#E2D8C8]">
+              <div className="flex items-center justify-between px-6 py-4 bg-[#922328] border-b border-[#FAF7F2]/20">
                 <Link to="/" className="flex items-center">
                   <img
                     src="/images/thamaraa-logo.png"
                     alt="THAMARAA Clothing GV LLP"
-                    className="h-10 w-auto object-contain"
+                    className="h-10 w-auto object-contain brightness-0 invert"
                   />
                 </Link>
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="Close menu"
-                  className="p-2 text-[#2A1719] hover:text-[#5E1624]"
+                  className="p-2 text-[#FAF7F2] hover:text-[#DFC388]"
                 >
                   <X className="w-5 h-5" />
                 </button>

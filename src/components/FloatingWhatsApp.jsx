@@ -10,7 +10,7 @@ export default function FloatingWhatsApp() {
       initial={{ opacity: 0, scale: 0.8, y: 12 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
-      className="fixed bottom-6 right-5 sm:bottom-7 sm:right-7 z-50 flex items-center gap-3 pointer-events-none"
+      className="fixed bottom-5 right-4 sm:bottom-7 sm:right-7 z-50 flex items-center gap-3 pointer-events-none"
     >
       <a
         href={buildWhatsappUrl(DEFAULT_MESSAGE)}

@@ -1,9 +1,7 @@
 import { MapPin, Phone, Mail, Clock, ExternalLink } from 'lucide-react';
 
 export default function ContactPage() {
-  const addressQuery = encodeURIComponent(
-    'Road No. 14, opp. to Ratnadeep, BNR Colony, Venkat Nagar, Banjara Hills, Hyderabad, Telangana 500034'
-  );
+  const addressQuery = encodeURIComponent('CCFH+4F Hyderabad, Telangana');
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${addressQuery}`;
 
   return (
